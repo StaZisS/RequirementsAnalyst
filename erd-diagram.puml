@@ -1,0 +1,88 @@
+@startuml
+!theme plain
+
+title ERD — Домовой суперсервис
+
+entity "Resident" as resident {
+  * id : UUID
+  --
+  phone : string
+  email : string
+  full_name : string
+  role : enum
+}
+
+entity "Account" as account {
+  * id : UUID
+  --
+  resident_id : UUID
+  balance : decimal
+  address : string
+}
+
+entity "Payment" as payment {
+  * id : UUID
+  --
+  account_id : UUID
+  amount : decimal
+  method : enum
+  status : enum
+  timestamp : datetime
+}
+
+entity "Request" as request {
+  * id : UUID
+  --
+  resident_id : UUID
+  type : enum
+  status : enum
+  created_at : datetime
+  scheduled_at : datetime
+}
+
+entity "Service" as service {
+  * id : UUID
+  --
+  partner_id : UUID
+  name : string
+  category : string
+  price : decimal
+}
+
+entity "ServiceOrder" as sorder {
+  * id : UUID
+  --
+  resident_id : UUID
+  service_id : UUID
+  status : enum
+  created_at : datetime
+}
+
+entity "Booking" as booking {
+  * id : UUID
+  --
+  resident_id : UUID
+  resource_type : enum
+  resource_id : UUID
+  start_time : datetime
+  end_time : datetime
+  status : enum
+}
+
+entity "Partner" as partner {
+  * id : UUID
+  --
+  name : string
+  rating : decimal
+}
+
+' =====================
+' Relationships
+' =====================
+
+resident ||--o{ account : owns >
+account ||--|{ payment : "has payments >"
+
+resident ||--o{ request : "creates >"
+resident ||--o{ sorder
+@enduml

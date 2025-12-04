@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+
+state "Создана" as Created
+state "Принята" as Accepted
+state "В работе" as InProgress
+state "Выполнена" as Done
+state "Оценена" as Rated
+
+[*] --> Created
+Created --> Accepted : назначен мастер
+Accepted --> InProgress
+InProgress --> Done : фото после
+Done --> Rated : житель ставит оценку
+Rated --> [*]
+
+@enduml

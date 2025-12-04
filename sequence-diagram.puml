@@ -1,0 +1,15 @@
+@startuml
+actor Resident
+Resident -> App: Открыть платежи
+App -> Backend: GET /billing
+Backend -> ERP: запрос начислений
+ERP --> Backend: начисления
+Backend --> App: показать начисления
+
+Resident -> App: оплатить
+App -> PaymentGateway: createPayment
+PaymentGateway -> Bank: charge
+Bank --> PaymentGateway: OK
+PaymentGateway --> Backend: paymentSuccess
+Backend --> App: чек + успех
+@enduml

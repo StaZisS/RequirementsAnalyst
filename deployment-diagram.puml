@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+
+node "Mobile App" as Mobile {
+}
+
+node "Web Portal" as Web {
+}
+
+node "Cloud (RU)" as Cloud {
+  node "API Gateway" as ApiGw
+  node "Auth Service" as AuthSvc
+  node "Billing Service" as BillingSvc
+  node "Access Control" as AccessCtl
+  node "Marketplace" as MarketSvc
+  database "PostgreSQL" as PG
+  database "ClickHouse" as CH
+}
+
+node "External Systems" as External {
+  node "1C / ERP" as ERP
+  node "Payment Gateway" as PayGate
+  node "Domofon / Barrier Vendors" as Devices
+}
+
+Mobile --> ApiGw
+Web --> ApiGw
+
+ApiGw --> AuthSvc
+ApiGw --> BillingSvc
+ApiGw --> MarketSvc
+
+BillingSvc --> ERP
+AccessCtl --> Devices
+@enduml
